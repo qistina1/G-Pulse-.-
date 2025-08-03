@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-Pulse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="language-selector">
+            <button data-lang="en">English</button>
+            <button data-lang="zh">中文</button>
+            <button data-lang="ms">Bahasa Melayu</button>
+        </div>
+        
+        <h1 data-i18n="appTitle">G-Pulse</h1>
+        
+        <div class="card">
+            <h2 data-i18n="profileTitle">Emergency Profile</h2>
+            <form id="emergencyForm">
+                <input type="text" id="name" data-placeholder="fullName" required>
+                <select id="bloodType" required>
+                    <option value="" data-i18n="selectBloodType">Select Blood Type*</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                <input type="text" id="allergies" data-placeholder="allergies">
+                <input type="text" id="conditions" data-placeholder="medicalConditions">
+                <input type="tel" id="emergencyContact" data-placeholder="emergencyContact" required>
+                <button type="submit" data-i18n="saveProfile">Save Profile</button>
+            </form>
+            <div id="profileStatus" class="status hidden"></div>
+        </div>
+
+        <div class="card">
+            <h2 data-i18n="locationTitle">Location</h2>
+            <select id="districtSelect">
+                <option value="" data-i18n="selectDistrict">-- Select District --</option>
+                <option value="kota_bharu">Kota Bharu</option>
+                <option value="bachok">Bachok</option>
+                <option value="machang">Machang</option>
+                <option value="pasir_mas">Pasir Mas</option>
+                <option value="pasir_puteh">Pasir Puteh</option>
+                <option value="tanah_merah">Tanah Merah</option>
+                <option value="tumpat">Tumpat</option>
+                <option value="gua_musang">Gua Musang</option>
+                <option value="kuala_krai">Kuala Krai</option>
+                <option value="jeli">Jeli</option>
+            </select>
+        </div>
+
+        <div class="card">
+            <h2 data-i18n="emergencyGuides">Emergency Guides</h2>
+            <div class="guides-container">
+                <div class="guide" data-guide="cpr">
+                    <div class="guide-icon">💓</div>
+                    <span data-i18n="cprGuide">CPR</span>
+                </div>
+                <div class="guide" data-guide="choking">
+                    <div class="guide-icon">🤢</div>
+                    <span data-i18n="chokingGuide">Choking</span>
+                </div>
+                <div class="guide" data-guide="bleeding">
+                    <div class="guide-icon">🩸</div>
+                    <span data-i18n="bleedingGuide">Severe Bleeding</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 data-i18n="servicesTitle">Emergency Services</h2>
+            <button id="voiceBtn">🎤 <span data-i18n="voiceCommand">Voice Command</span></button>
+            <p id="voiceStatus" data-i18n="voiceInstructions">Say "Help", "Police" or "Ambulance"</p>
+            
+            <div class="btn-group">
+                <button id="policeBtn">🚔 <span data-i18n="police">Police</span></button>
+                <button id="ambulanceBtn">🚑 <span data-i18n="ambulance">Ambulance</span></button>
+                <button id="fireBtn">🚒 <span data-i18n="fire">Fire</span></button>
+            </div>
+            <button id="manualBtn">🚨 <span data-i18n="emergency">EMERGENCY</span></button>
+            <div id="alertStatus" class="status hidden"></div>
+        </div>
+
+        <div class="card">
+            <h2 data-i18n="emergencyID">Emergency ID</h2>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+
+    <!-- Guide Modal -->
+    <div id="guideModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="guideModalTitle"></h3>
+            <div class="guide-steps">
+                <!-- Steps will be inserted here by JavaScript -->
+            </div>
+            <div class="step-navigation">
+                <button id="prevStep" disabled><span data-i18n="previous">Previous</span></button>
+                <span class="step-counter">Step 1/5</span>
+                <button id="nextStep"><span data-i18n="next">Next</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
